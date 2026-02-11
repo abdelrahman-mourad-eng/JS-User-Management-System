@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta title="hello">
+    </head>
+    <body onload="displayUsers()">
+        
+        <h2>User Managment System</h2>
+        <input value="user" id="name" type="text" placeholder="name" required>
+        <input value="20" id="age" type="number" min="0" max="100" placeholder="age" required>
+        <input value="test@gmail.com" id="email" type="text" placeholder="email" required>
+        <input value="developer" id="specialty" type="text" placeholder="specialty" required>
+        <br> <br>
+        <div id="buttons">
+            <button id="addBtn" onclick="addUser()">Add User</button>
+            <button id="manageBtn" onclick="displayAndManage()">Manage Users</button>
+        </div>
+        
+        <br><br>
+        <ul id="usr">Users</ul>
+
+
+        <hr>
+
+        <!-- Search and Filter -->
+        <input id="search" type="text" placeholder="Search by name" onkeyup="searchUsers(this.value)">
+        <select id="specialtyFilter" onchange="filterBySpecialty(this.value)">
+            <option value="">All Specialties</option>
+        </select>
+        <hr>
+        
+        <script src="main.js"></script>
+        
+
+    </body>
+</html>
