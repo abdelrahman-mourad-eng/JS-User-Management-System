@@ -224,16 +224,21 @@ function closeManageMod() {
 
 
 
-//search and filter
-function searchUsers(value, specialty = "") {
+//search engine & specialties
+function searchEngine(value = "", specialty = "") {
   let ul = document.getElementById("usr")
   ul.innerHTML = `<h2>Users</h2>`
 
+  if (specialty === "" && value === "") {
+    displayUsers()
+    return
+  }
   let found = false
 
   for (let i = 1; i < users.length; i++) {
-
-      if (users[i].name.toLowerCase().includes(value.toLowerCase())) {
+      let isMatch = isFound(value, specialty, i)
+      
+      if (isMatch[0] && isMatch[1]) {
           found = true
 
           let li = document.createElement("li")
@@ -250,39 +255,6 @@ function searchUsers(value, specialty = "") {
   if (!found) {
       ul.innerHTML += `<li>No users found</li>`
   }
-
-  if (value === "") {
-      displayUsers()
-  }
-}
-
-function filterBySpecialty(specialty, value = "") {
-    let ul = document.getElementById("usr")
-    ul.innerHTML = `<h2>Users</h2>`
-    
-    if (specialty === "") {
-        displayUsers()
-        return
-    }
-    
-    let found = false
-    for (let i = 1; i < users.length; i++) {
-        if (users[i].specialty === specialty) {
-            found = true
-            let li = document.createElement("li")
-            li.innerHTML = `
-                ${users[i].name}
-                - ${users[i].age}
-                - ${users[i].email}
-                - ${users[i].specialty}
-            `
-            ul.appendChild(li)
-        }
-    }
-    
-    if (!found) {
-        ul.innerHTML += `<li>No users found</li>`
-    }
 }
 
 function getSpecialties() {
@@ -311,6 +283,15 @@ function updateSpecialties() {
     
     select.value = currentValue
 }
+
+function isFound(value, specialty, index) {
+  let nameMatch = value === "" || users[index].name.toLowerCase().includes(value.toLowerCase())
+  let specialtyMatch = specialty === "" || users[index].specialty === specialty
+
+  return [nameMatch, specialtyMatch]
+  
+}
+
 
 
 
@@ -343,3 +324,4 @@ function isValidEmail(email) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     return emailRegex.test(email)
 }
+
